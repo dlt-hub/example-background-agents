@@ -6,11 +6,11 @@ description = "Dev-only workspace for exercising background agents against a dlt
 requires-python = ">=3.12, <3.15"
 dependencies = [
     # Exact: the agent launcher (dlt-hub/dlt#4417) is not in any stable release.
-    "dlt[hub]==1.30.1a0",
+    "dlt[hub]==1.31.0",
     # For fastmcp: the loop spawns `dlthub ai mcp run --stdio` and nothing else pulls it in.
     # Without it the server never starts and the agent silently has no tools.
     "dlthub[mcp]",
-    "dlthub-client>=0.28.5",
+    "dlthub-client>=0.28.7",
     # dlt declares its loops as PEP 735 dependency groups, which do not ship in the wheel,
     # so the workspace names them itself. Floors are dlt's own (`agent`, `agent-claude`).
     # Without the pydantic-ai floor the resolver walks back to 0.2.4, which has no
@@ -23,5 +23,8 @@ dependencies = [
     # pipelines extract fine and then fail at load with MissingDependencyException.
     "deltalake>=1.6.3",
     "s3fs>=2022.4.0",
+    "marimo>=0.25.1",
+    "pyarrow>=25.0.1",
+    "ibis-framework>=12.0.0",
 ]
 

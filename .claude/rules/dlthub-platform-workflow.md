@@ -9,8 +9,7 @@
 
 ## Extend and harden
 3. **Debug deployment** (`debug-deployment`) — check job status, view logs, diagnose failures
-4. **Inspect failures unattended** (`job-inspector`) — background agent: runs after a job fails, reads the run record and the logs, follows the traceback into the workspace code and a missing input back to the producing job, classifies the failure and proposes a fix naming the target and the change. Its summary has three sections, `Diagnosis`, `Recommendation` and `Confidence`. Declare it with `run.agent("dlthub-platform:job-inspector", trigger=..., require={"profile": "access"})` — the profile pin keeps the production credentials out of the job's environment. Every agent job takes it; an agent job never runs on `prod`. Keep `agent.verbosity` at 1, the default: at 0 the log drops tool arguments and thoughts, which step 5 reads. It names no model: set `AGENT__MODEL` in the workspace, at least as capable as Claude Sonnet 5
-5. **Evaluate the inspector** (`job-inspector-eval`) — background agent: runs after every inspector run and grades the diagnosis against the inspector's own instructions, `TRUE`, `FALSE` or `N/A` per instruction with a reasoning. It names no model either, and `AGENT__MODEL` serves both. Give it a `provider:model` id, which every provider takes: an alias like `sonnet` covers Anthropic, OpenAI and Google only, so it fails on an Azure-backed workspace. See the agent's `README.md` for the deployment snippet and the model per provider
+4. **Inspect failures unattended** (`job-inspector`) — background agent: runs after a job fails, reads the run record and the logs, follows the traceback into the workspace code, classifies the failure and proposes a fix naming the target and the change. Declare it with `run.agent("dlthub-platform:job-inspector", trigger=..., require={"profile": "access"})`, and set `AGENT__MODEL` in the workspace, at least as capable as Claude Sonnet 5. "Background agents" in (`deploy-workspace`) `advanced-patterns.md` says why each of those matters
 
 ## Handover to other toolkits
 
@@ -36,4 +35,3 @@ References:
 * **Additional documentation** https://dlthub.com/docs/hub/llms.txt
 * **Workspace deployment reference**: https://dlthub.com/docs/hub/pipeline-operations/deployments.md
 * **Runtime overview**: https://dlthub.com/docs/hub/pipeline-operations/overview.md
-* **Platform tutorial**: https://dlthub.com/docs/hub/getting-started/platform-tutorial.md
