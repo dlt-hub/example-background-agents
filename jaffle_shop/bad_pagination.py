@@ -47,7 +47,6 @@ def broken_source():
 @run.pipeline(
     "jaffle_bad_pagination",
     section="jaffle_shop",
-    trigger=trigger.tag(TAG),
     expose={
         "display_name": "Jaffle — BROKEN pagination (silent under-load)",
         "tags": ["jaffle", "broken", "silent"],
@@ -56,7 +55,7 @@ def broken_source():
 def load_jaffle_bad_pagination() -> None:
     pipeline = dlt.pipeline(
         pipeline_name="jaffle_bad_pagination",
-        destination="playground",
+        destination="snowflake",
         dataset_name=DATASET,
     )
     info = pipeline.run(broken_source())

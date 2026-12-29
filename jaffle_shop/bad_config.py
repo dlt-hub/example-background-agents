@@ -27,7 +27,6 @@ def misconfigured_source():
 @run.pipeline(
     "jaffle_bad_config",
     section="jaffle_shop",
-    trigger=trigger.tag(TAG),
     expose={
         "display_name": "Jaffle — fixed api config",
         "tags": ["jaffle", "fixed"],
@@ -36,7 +35,7 @@ def misconfigured_source():
 def load_jaffle_bad_config() -> None:
     pipeline = dlt.pipeline(
         pipeline_name="jaffle_bad_config",
-        destination="playground",
+        destination="snowflake",
         dataset_name=DATASET,
     )
     info = pipeline.run(misconfigured_source())

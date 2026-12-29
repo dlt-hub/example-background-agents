@@ -30,7 +30,6 @@ def jaffle_source():
 @run.pipeline(
     "jaffle_correct",
     section="jaffle_shop",
-    trigger=trigger.tag(TAG),
     expose={
         "display_name": "Jaffle — correct baseline",
         "tags": ["jaffle", "reference"],
@@ -40,7 +39,7 @@ def jaffle_source():
 def load_jaffle_correct() -> None:
     pipeline = dlt.pipeline(
         pipeline_name="jaffle_correct",
-        destination="playground",
+        destination="snowflake",
         dataset_name=DATASET,
     )
     info = pipeline.run(jaffle_source())

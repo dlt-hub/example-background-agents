@@ -32,7 +32,6 @@ def bad_selector_source():
 @run.pipeline(
     "jaffle_bad_selector",
     section="jaffle_shop",
-    trigger=trigger.tag(TAG),
     expose={
         "display_name": "Jaffle — BROKEN data selector (empty table)",
         "tags": ["jaffle", "broken", "silent"],
@@ -41,7 +40,7 @@ def bad_selector_source():
 def load_jaffle_bad_selector() -> None:
     pipeline = dlt.pipeline(
         pipeline_name="jaffle_bad_selector",
-        destination="playground",
+        destination="snowflake",
         dataset_name=DATASET,
     )
     info = pipeline.run(bad_selector_source())

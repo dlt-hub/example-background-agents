@@ -36,7 +36,6 @@ def bad_incremental_source():
 @run.pipeline(
     "jaffle_bad_incremental",
     section="jaffle_shop",
-    trigger=trigger.tag(TAG),
     expose={
         "display_name": "Jaffle — BROKEN incremental cursor",
         "tags": ["jaffle", "broken", "fails"],
@@ -45,7 +44,7 @@ def bad_incremental_source():
 def load_jaffle_bad_incremental() -> None:
     pipeline = dlt.pipeline(
         pipeline_name="jaffle_bad_incremental",
-        destination="playground",
+        destination="snowflake",
         dataset_name=DATASET,
     )
     info = pipeline.run(bad_incremental_source())
