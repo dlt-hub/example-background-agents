@@ -1,95 +1,142 @@
-init:
-  version: 0.1.1
-  description: Shared rules, secrets handling, and workspace MCP for dlthub
-  tags:
-  - dlthub
-  - init
-  - rules
-  - secrets
-  - mcp
-  installed_at: '2026-09-17T14:42:20.035047+00:00'
-  agent: claude
-  files:
-    .claudeignore:
-      sha3_256: 1aa4dc9286dd219dcb55399f388c5ee1f940ab5e399a42b644d488cba57a9ec0
-    .claude/rules/init-dlthub-workspace.md:
-      sha3_256: bd0d85b8bf6b0e0ce454982cfa1f63baddc67cbd1f9d05254a4b6185b48643c0
-  name: init
-dlthub-platform:
-  version: 0.3.0
-  description: Deploy dlthub workspace and pipelines to the dltHub Platform
-  tags:
-  - dlthub
-  - deploy
-  - platform
-  dependencies:
-  - init
-  workflow_entry_skill: setup-runtime
-  installed_at: '2026-10-16T10:25:52.646102+00:00'
-  agent: claude
-  files:
-    .claude/skills/debug-deployment/SKILL.md:
-      sha3_256: 7f8393fa54656f388dfc8ac6688ec6ea3c7a1e8a2ffd7a4af51f2ffae915f7c8
-    .claude/skills/debug-deployment/cli-reference.md:
-      sha3_256: 8d1337d08ada1c27432f66f0494ed669318a8cd1fd4bda3d9fb63b2e101223e0
-    .claude/skills/deploy-workspace/SKILL.md:
-      sha3_256: d121f89c8b69384efcaa329bb3cac5d2fe43804354caa56e7dd50f1e4c933d29
-    .claude/skills/deploy-workspace/advanced-patterns.md:
-      sha3_256: 927f6233393632c2551c80052ed3d0b8a641fb97df8922fac5a512a0ced6caf0
-    .claude/skills/deploy-workspace/runtime-settings.md:
-      sha3_256: 4549265df1f3919a8616202f676fcaaf3bceefa819dbe79431118439d2630cfc
-    .claude/skills/deploy-workspace/scheduling-triggers.md:
-      sha3_256: 2c67e4c1a8012d75f1943d7e874df69d8898219973eb295b42c5c706f7274f8f
-    .claude/skills/prepare-deployment/SKILL.md:
-      sha3_256: b9b8aacb3694bc5c667f2f4b15fc1a61c79939d6114d4719d35e22ef38d33431
-    .claude/skills/prepare-deployment/check_destination.py:
-      sha3_256: 5564cfdd432b0a55860226b94b05b88d8023ea2e73fe11dd6210de1fbf8cd6dd
-    .claude/skills/prepare-deployment/deployment-module.md:
-      sha3_256: 7febda25e999ddd05551036eeff285758fef41c7a25ec7dedd41dfc2f1151d24
-    .claude/skills/setup-runtime/SKILL.md:
-      sha3_256: ee6888e0cbefde7907599cb0ecd9907ab6a5edd789c6119a406ccf7fc1180ace
-    .claude/dlthub/agents/dlthub-platform/job-inspector/AGENT.md:
-      sha3_256: 0b339ca7083c6db7b9d7e26883fe903551b1657ea9c943d3feb3ff4ff2d6d320
-    .claude/dlthub/agents/dlthub-platform/job-inspector/agent.py:
-      sha3_256: 75ce631a678712620a7a95d70590376ebd6fd9453768430a35ae0c1f45af5259
-    .claude/dlthub/agents/dlthub-platform/job-inspector/links.py:
-      sha3_256: 319af857b399e6057006108d70d3261581e6903f4258f340a43e0065999bee95
-    .claude/rules/dlthub-platform-job-resources.md:
-      sha3_256: 6b25dd45e2654e77b0997cbb3d8e4de43b1b119ef6b1e1e2d272b60069631d55
-    .claude/rules/dlthub-platform-profiles.md:
-      sha3_256: 5398178f0b61a9df2ec676403ff59875dc58c3869e35906ec4eb8376f60fbcec
-    .claude/rules/dlthub-platform-workflow.md:
-      sha3_256: f190fb39b2d5ea67b631921885de16054dd860aba62f40ce82f50bc2fbc3a3ef
-rest-api-pipeline:
-  version: 0.1.1
-  description: 'Build REST API pipelines with dlt: scope, debug and validate data'
-  tags:
-  - dlthub
-  - etl
-  - data-pipeline
-  - python
-  dependencies:
-  - init
-  workflow_entry_skill: find-source
-  installed_at: '2026-10-02T10:53:56.285968+00:00'
-  agent: claude
-  files:
-    .claude/skills/adjust-endpoint/SKILL.md:
-      sha3_256: 03a1fd5e54c77614df3a950a40c69fa4e42a2493c8b09b6962b5dfea8bfee839
-    .claude/skills/create-rest-api-pipeline/SKILL.md:
-      sha3_256: 86ad76aac7c754d6fc003b9bc2243a1bf43588ecec9beec3bcb4d8a4c77c26d3
-    .claude/skills/debug-pipeline/SKILL.md:
-      sha3_256: 394baa2ee1d0bc750c116c6b340d5f106357e04a1e970a905453ecfaf65474c7
-    .claude/skills/find-source/SKILL.md:
-      sha3_256: 88d4f23b81180caa64a1c0a40334251a495bdde0291ec1271b51a1347fdfb7ef
-    .claude/skills/new-endpoint/SKILL.md:
-      sha3_256: 6a3cf8cae9a11b3447fe2e5695b1809a9f91c2abf07933b42fe82d1f50b513ff
-    .claude/skills/optimize-rest-api-performance/SKILL.md:
-      sha3_256: c271078ccb5b7356b8ef95da45c6325b91abea3c09adccac98c1ba3b04a49709
-    .claude/skills/validate-data/SKILL.md:
-      sha3_256: 641a7202879d478dcc82f098216f781bbadeeb70e4b94e189249d688fe4ebba6
-    .claude/skills/view-data/SKILL.md:
-      sha3_256: cd6a3269960b5d9e221119f161a39c53774989b4fc9da7106ed6cc9cea3069c1
-    .claude/rules/rest-api-pipeline-workflow.md:
-      sha3_256: 4ad3e9c7771f19179077d09cd4b2acc5ac808527d234576e2c1f1aaae568bdfc
-  name: rest-api-pipeline
+engine_version: 1
+toolkits:
+  init:
+    version: 0.1.1
+    description: Shared rules, secrets handling, and workspace MCP for dlthub
+    tags:
+    - dlthub
+    - init
+    - rules
+    - secrets
+    - mcp
+    installed_at: '2026-09-17T14:42:20.035047+00:00'
+    agent: claude
+    files:
+      .claudeignore:
+        sha3_256: 1aa4dc9286dd219dcb55399f388c5ee1f940ab5e399a42b644d488cba57a9ec0
+      .claude/rules/init-dlthub-workspace.md:
+        sha3_256: bd0d85b8bf6b0e0ce454982cfa1f63baddc67cbd1f9d05254a4b6185b48643c0
+  dlthub-platform:
+    version: 0.7.0
+    description: 'Platform toolkit (dltHub): the default. Deploy your dlthub workspace
+      to the dltHub platform, schedule, maintain and debug its jobs, serve notebooks
+      and data apps, and run background agents on them.'
+    tags:
+    - dlthub
+    - deploy
+    - platform
+    dependencies:
+    - init
+    - local-workspace
+    workflow_entry_skill: prepare-deployment
+    installed_at: '2026-12-29T12:54:29.504528+00:00'
+    agent: claude
+    files:
+      .claude/skills/add-environment-to-dlthub/SKILL.md:
+        sha3_256: f0c88128ce0044a7b6b07696425707be6e3aee1c18f4652647314c4ab538b358
+      .claude/skills/create-background-agent/SKILL.md:
+        sha3_256: 926cc2afcc1f8c051e7c6a71b446876b6ca3e7ad6c8cf37b82adb8ea22df20e4
+      .claude/skills/create-background-agent/agent-md-reference.md:
+        sha3_256: 1a4100353691b2a3c5f5c074efbebda5deb49ece0c7e6f15171d1f388e8cfb6f
+      .claude/skills/create-background-agent/check_agent.py:
+        sha3_256: c3dd7540e3ad47d6b2dff6bdf6cac5b9d02b0a093a6f4c27cea2b775b484a705
+      .claude/skills/create-background-agent/deployment.md:
+        sha3_256: e772ec650c436493e878fff9d0a652516b86375645551b25123a178f91c3883a
+      .claude/skills/create-background-agent/summary-format.md:
+        sha3_256: 817a8305bf124327d747c98bac51c4c6a4b846460424de286d5a5baf8442c9bf
+      .claude/skills/daily-workspace-health/SKILL.md:
+        sha3_256: 74693a02335098f261487db003808e8a7be251e4457ce3529a49be1b222112a7
+      .claude/skills/debug-workspace-deployment/SKILL.md:
+        sha3_256: 2191123c959afeee755b9cdd36fa9b9bfd7080f2a41dc327ee155768fc428f3a
+      .claude/skills/debug-workspace-deployment/workspace-tasks-reference.md:
+        sha3_256: 6b3fd7f5e2350dd9237a538dd57458ea32371a226efc50bbc2b2316c0b7ffbdc
+      .claude/skills/deploy-workspace/SKILL.md:
+        sha3_256: 8fb6b99fcb69ebc9f6cbeb99596014831bd49c811b2d22ab321acb8ff3f1d0d1
+      .claude/skills/deploy-workspace/advanced-patterns.md:
+        sha3_256: b11ef95c6afc849e8908d792d4973500efd1a313c19f93d5d33c771db57f25df
+      .claude/skills/maintain-dlthub-jobs/SKILL.md:
+        sha3_256: 3cd2cd0b89aab254dce8092c2bad6334d9aea421eaba48d678eba887c3d4509b
+      .claude/skills/new-pipeline-health/SKILL.md:
+        sha3_256: d14025840b8361b828dd90f3766ae29d7b30e00c228ba77b6adee646c79bc013
+      .claude/skills/schedule-batch-jobs/SKILL.md:
+        sha3_256: 1ed091679e95ff26c66c5c5f355bed68b6cc3ddd50393cbab14b7055901cd8c0
+      .claude/skills/serve-data-apps/SKILL.md:
+        sha3_256: d5602007729ac36a32a0769757ca5ecbaf816750f32270de37db6cea23a75362
+      .claude/skills/setup-remote-workspace/SKILL.md:
+        sha3_256: 203eda8f959ad09de285fa5501151df02bd49ec0a697ae484c846c3ade31035c
+      .claude/skills/size-job-instance/SKILL.md:
+        sha3_256: 81cdf9c13752232933c2c6777643a82856f460ca18e506d54f15722aec3f4c6d
+      .claude/dlthub/agents/dlthub-platform/job-inspector/AGENT.md:
+        sha3_256: 4ace77ad5bdf0b249bf5737253e2e9851d2ff5f9a7557b3b7ab7afde0bf77144
+      .claude/dlthub/agents/dlthub-platform/job-inspector/agent.py:
+        sha3_256: df5d008a0c2b1daab48c37ee61a5512faeb830c29fd2677aa78b40177eb46d01
+      .claude/dlthub/agents/dlthub-platform/job-inspector/links.py:
+        sha3_256: b9c3a94e501aeadde039ad9b10f0435e04547ebbb97e143677ec1bf1f0901d09
+      .claude/rules/dlthub-platform-workflow.md:
+        sha3_256: d9b9d7c3e12d025f52805348848e05f54b012c289c57058cd31b38d58d18972f
+  rest-api-pipeline:
+    version: 0.1.1
+    description: 'Build REST API pipelines with dlt: scope, debug and validate data'
+    tags:
+    - dlthub
+    - etl
+    - data-pipeline
+    - python
+    dependencies:
+    - init
+    workflow_entry_skill: find-source
+    installed_at: '2026-10-02T10:53:56.285968+00:00'
+    agent: claude
+    files:
+      .claude/skills/adjust-endpoint/SKILL.md:
+        sha3_256: 03a1fd5e54c77614df3a950a40c69fa4e42a2493c8b09b6962b5dfea8bfee839
+      .claude/skills/create-rest-api-pipeline/SKILL.md:
+        sha3_256: 86ad76aac7c754d6fc003b9bc2243a1bf43588ecec9beec3bcb4d8a4c77c26d3
+      .claude/skills/debug-pipeline/SKILL.md:
+        sha3_256: 394baa2ee1d0bc750c116c6b340d5f106357e04a1e970a905453ecfaf65474c7
+      .claude/skills/find-source/SKILL.md:
+        sha3_256: 88d4f23b81180caa64a1c0a40334251a495bdde0291ec1271b51a1347fdfb7ef
+      .claude/skills/new-endpoint/SKILL.md:
+        sha3_256: 6a3cf8cae9a11b3447fe2e5695b1809a9f91c2abf07933b42fe82d1f50b513ff
+      .claude/skills/optimize-rest-api-performance/SKILL.md:
+        sha3_256: c271078ccb5b7356b8ef95da45c6325b91abea3c09adccac98c1ba3b04a49709
+      .claude/skills/validate-data/SKILL.md:
+        sha3_256: 641a7202879d478dcc82f098216f781bbadeeb70e4b94e189249d688fe4ebba6
+      .claude/skills/view-data/SKILL.md:
+        sha3_256: cd6a3269960b5d9e221119f161a39c53774989b4fc9da7106ed6cc9cea3069c1
+      .claude/rules/rest-api-pipeline-workflow.md:
+        sha3_256: 4ad3e9c7771f19179077d09cd4b2acc5ac808527d234576e2c1f1aaae568bdfc
+  local-workspace:
+    version: 0.3.0
+    description: Declare, run, debug and test dlt jobs on this machine, set up environments
+      and job profiles, harden a workspace and prepare it for deployment. init and
+      the platform toolkits depend on it.
+    tags:
+    - dlthub
+    - jobs
+    - local
+    - testing
+    - deployment
+    installed_at: '2026-12-29T12:53:39.324729+00:00'
+    agent: claude
+    files:
+      .claude/skills/configure-job-profiles/SKILL.md:
+        sha3_256: bece2725739d051ee0ba7650da28ecc374d7cf0163db66032bd081d24e31841e
+      .claude/skills/configure-job-profiles/check_destination.py:
+        sha3_256: 5564cfdd432b0a55860226b94b05b88d8023ea2e73fe11dd6210de1fbf8cd6dd
+      .claude/skills/define-and-debug-jobs-locally/SKILL.md:
+        sha3_256: 7ef787b5034343eae9bed9b7384b61ee9c4358d8cb3caa9a6ac3bbbd9090e290
+      .claude/skills/define-and-debug-jobs-locally/refresh-runs.md:
+        sha3_256: 807a389b972427b8e92019c7260618f5397e52012185a247204e220fd894b2cd
+      .claude/skills/harden-workspace/SKILL.md:
+        sha3_256: f24d295f524cf84df62d6ab5c4620a303e2102aba200a178fb80ee16995f2bd7
+      .claude/skills/prepare-deployment/SKILL.md:
+        sha3_256: 8de3889b0c6664a4276572bb8ec4e952c2c0385e48bd966da6d53d65fc590076
+      .claude/skills/setup-environment/SKILL.md:
+        sha3_256: ccb04a09d25cc860a27ce70d9f454d74a00a4b0c8fdd0a5b8875636a541041a8
+      .claude/skills/test-jobs-locally/SKILL.md:
+        sha3_256: 930ce9f173d71e73200d75aa7bc7a557c173396ca8e155a1274fbf7f85472ddb
+      .claude/skills/test-jobs-locally/test-patterns.md:
+        sha3_256: 48aed2691d0c65ee2c688e028f31e4805a053513f82af2a4a641fe73dea2f9be
+      .claude/rules/local-workspace-jobs.md:
+        sha3_256: d266f3cdb269d69c019f71f32892108e2957e2b882ef2801130d94f240f97c27
